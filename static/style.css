@@ -1,0 +1,299 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f6f0;
+    color: #333;
+}
+
+/* MENU */
+
+header {
+    background-color: #536b50;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f4d8a8;
+}
+
+/* INICIO */
+
+.hero {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    padding: 90px 8%;
+    background-color: #e8e4d8;
+}
+
+.hero-contenido {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #536b50;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-imagen {
+    font-size: 110px;
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-block;
+    padding: 13px 20px;
+    background-color: #a8754f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 3px;
+}
+
+.boton:hover {
+    background-color: #805638;
+}
+
+.verde {
+    background-color: #66845c;
+}
+
+.rojo {
+    background-color: #b64b4b;
+}
+
+.pequeño {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+/* SECCIONES */
+
+.seccion {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.seccion h1,
+.seccion h2 {
+    color: #536b50;
+    margin-bottom: 20px;
+}
+
+/* MASCOTAS */
+
+.contenedor-mascotas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000015;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.tarjeta h2 {
+    color: #536b50;
+    margin: 15px 0;
+}
+
+.tarjeta p {
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+/* DONACIONES */
+
+.donaciones {
+    background-color: #e3ebdc;
+}
+
+.donaciones h1 {
+    color: #536b50;
+    margin-bottom: 15px;
+}
+
+/* FORMULARIOS */
+
+.formulario {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000015;
+}
+
+.formulario h1 {
+    color: #536b50;
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    text-align: left;
+    margin: 17px 0 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+/* ADMINISTRACION */
+
+.administracion hr {
+    margin: 35px 0;
+    border: 1px solid #ddd;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th {
+    background-color: #536b50;
+    color: white;
+}
+
+td, th {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+/* MENSAJES */
+
+.mensajes {
+    background-color: #e3ebdc;
+    color: #385333;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background-color: #536b50;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin-top: 12px;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-imagen {
+        font-size: 75px;
+    }
+
+    .formulario {
+        margin: 25px 12px;
+        padding: 22px;
+    }
+
+}

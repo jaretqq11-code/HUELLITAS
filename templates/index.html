@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huellitas | Adopta y Ayuda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">🐾 HUELLITAS</a>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#adopta">Adopta</a>
+        <a href="#donaciones">Donaciones</a>
+        {% if admin %}
+            <a href="#administracion">Administración</a>
+            <a href="/logout">Cerrar sesión</a>
+        {% else %}
+            <a href="#login">Administrador</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% with mensajes = get_flashed_messages() %}
+    {% if mensajes %}
+        <div class="mensajes">
+            {% for mensaje in mensajes %}
+                <p>{{ mensaje }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+
+<!-- INICIO -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-contenido">
+        <h1>¡Dales una segunda oportunidad!</h1>
+
+        <p>
+            En Huellitas creemos que todos los animales
+            merecen un hogar lleno de amor.
+            Adopta una mascota o ayuda donando alimento.
+        </p>
+
+        <a href="#adopta" class="boton">Adoptar ahora</a>
+        <a href="#donaciones" class="boton verde">Donar alimento</a>
+    </div>
+
+    <div class="hero-imagen">
+        🐶 🐱
+    </div>
+
+</section>
+
+
+<!-- ADOPCIONES -->
+
+<section class="seccion" id="adopta">
+
+    <h1>Encuentra a tu nuevo mejor amigo 🐾</h1>
+
+    <p>Estas mascotas están esperando una familia.</p>
+
+    <div class="contenedor-mascotas">
+
+        {% for mascota in mascotas %}
+
+        <article class="tarjeta">
+
+            <img src="{{ mascota.imagen }}" alt="{{ mascota.nombre }}">
+
+            <h2>{{ mascota.nombre }}</h2>
+
+            <p><strong>Especie:</strong> {{ mascota.especie }}</p>
+
+            <p><strong>Edad:</strong> {{ mascota.edad }}</p>
+
+            <p><strong>Raza:</strong> {{ mascota.raza }}</p>
+
+            <p>{{ mascota.descripcion }}</p>
+
+            <button class="boton"
+                data-id="{{ mascota.id }}"
+                data-nombre="{{ mascota.nombre }}"
+                onclick="mostrarFormulario(this.dataset.id, this.dataset.nombre)">
+                Solicitar adopción
+            </button>
+
+        </article>
+
+        {% else %}
+
+        <p>No hay mascotas disponibles actualmente.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- FORMULARIO DE ADOPCION -->
+
+<section class="formulario seccion" id="formulario-adopcion">
+
+    <h1>Solicitud de adopción 🐾</h1>
+
+    <h3 id="nombre-mascota">Selecciona una mascota</h3>
+
+    <form id="form-adopcion" method="POST">
+
+        <label>Nombre completo:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="correo" required>
+
+        <label>Teléfono:</label>
+        <input type="tel" name="telefono" required>
+
+        <label>¿Por qué deseas adoptar?</label>
+        <textarea name="motivo" required></textarea>
+
+        <button class="boton" type="submit">
+            Enviar solicitud
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- DONACIONES -->
+
+<section class="donaciones seccion" id="donaciones">
+
+    <h1>Ayúdanos a alimentar a nuestros animales ❤️</h1>
+
+    <p>
+        Puedes donar la cantidad de alimento que gustes.
+        Tu apoyo hace una gran diferencia.
+    </p>
+
+    <form action="/donar" method="POST" class="formulario">
+
+        <label>Nombre del donante:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="correo" required>
+
+        <label>¿A qué animales deseas ayudar?</label>
+
+        <select name="animal" required>
+            <option value="Perros">Perros</option>
+            <option value="Gatos">Gatos</option>
+            <option value="Ambos">Ambos</option>
+        </select>
+
+        <label>Tipo de alimento:</label>
+
+        <select name="alimento" required>
+            <option value="Croquetas">Croquetas</option>
+            <option value="Alimento húmedo">Alimento húmedo</option>
+            <option value="Alimento especial">Alimento especial</option>
+        </select>
+
+        <label>Cantidad:</label>
+        <input type="number" name="cantidad" min="1" required>
+
+        <label>Unidad:</label>
+
+        <select name="unidad" required>
+            <option value="kg">Kilogramos</option>
+            <option value="bolsas">Bolsas</option>
+            <option value="latas">Latas</option>
+        </select>
+
+        <button type="submit" class="boton verde">
+            Registrar donación
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- LOGIN ADMINISTRADOR -->
+
+{% if not admin %}
+
+<section class="formulario seccion" id="login">
+
+    <h1>Acceso administrativo 🔐</h1>
+
+    <p>Esta sección es exclusiva para el administrador.</p>
+
+    <form action="/login" method="POST">
+
+        <label>Contraseña:</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="boton">
+            Iniciar sesión
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+
+<!-- ADMINISTRACION -->
+
+{% if admin %}
+
+<section class="seccion administracion" id="administracion">
+
+    <h1>Panel de administración 🐾</h1>
+
+    <a href="/logout" class="boton rojo">Cerrar sesión</a>
+
+    <hr>
+
+    <h2>Agregar nueva mascota</h2>
+
+    <form action="/agregar" method="POST" class="formulario">
+
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Especie:</label>
+        <select name="especie">
+            <option value="Perro">Perro</option>
+            <option value="Gato">Gato</option>
+        </select>
+
+        <label>Edad:</label>
+        <input type="text" name="edad" required>
+
+        <label>Raza:</label>
+        <input type="text" name="raza" required>
+
+        <label>Descripción:</label>
+        <textarea name="descripcion" required></textarea>
+
+        <label>Imagen (URL):</label>
+        <input type="url" name="imagen" required>
+
+        <button type="submit" class="boton">
+            Agregar mascota
+        </button>
+
+    </form>
+
+
+    <h2>Mascotas registradas</h2>
+
+    <div class="tabla-contenedor">
+
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+
+            {% for mascota in mascotas %}
+
+            <tr>
+                <td>{{ mascota.nombre }}</td>
+                <td>{{ mascota.especie }}</td>
+
+                <td>
+                    {% if mascota.disponible %}
+                        Disponible
+                    {% else %}
+                        No disponible
+                    {% endif %}
+                </td>
+
+                <td>
+                    <form action="/disponibilidad/{{ mascota.id }}" method="POST">
+                        <button class="boton pequeño">Cambiar estado</button>
+                    </form>
+
+                    <form action="/eliminar/{{ mascota.id }}" method="POST"
+                        onsubmit="return confirm('¿Eliminar mascota?')">
+                        <button class="boton rojo pequeño">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+    </div>
+
+
+    <h2>Solicitudes de adopción</h2>
+
+    <div class="tabla-contenedor">
+
+        <table>
+            <tr>
+                <th>Mascota</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Motivo</th>
+            </tr>
+
+            {% for solicitud in solicitudes %}
+
+            <tr>
+                <td>{{ solicitud.mascota }}</td>
+                <td>{{ solicitud.nombre }}</td>
+                <td>{{ solicitud.correo }}</td>
+                <td>{{ solicitud.telefono }}</td>
+                <td>{{ solicitud.motivo }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">No hay solicitudes todavía.</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+    </div>
+
+
+    <h2>Donaciones recibidas</h2>
+
+    <div class="tabla-contenedor">
+
+        <table>
+            <tr>
+                <th>Donante</th>
+                <th>Correo</th>
+                <th>Animal</th>
+                <th>Alimento</th>
+                <th>Cantidad</th>
+            </tr>
+
+            {% for donacion in donaciones %}
+
+            <tr>
+                <td>{{ donacion.nombre }}</td>
+                <td>{{ donacion.correo }}</td>
+                <td>{{ donacion.animal }}</td>
+                <td>{{ donacion.alimento }}</td>
+                <td>{{ donacion.cantidad }} {{ donacion.unidad }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">No hay donaciones todavía.</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<footer>
+    <h2>🐾 HUELLITAS</h2>
+    <p>Adopta, ayuda y cambia una vida.</p>
+    <p>© 2026 Huellitas - Todos los derechos reservados.</p>
+</footer>
+
+
+<script>
+
+function mostrarFormulario(id, nombre) {
+
+    document.getElementById("form-adopcion").action =
+        "/solicitud/" + id;
+
+    document.getElementById("nombre-mascota").textContent =
+        "Estás solicitando adoptar a " + nombre;
+
+    document.getElementById("formulario-adopcion").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
